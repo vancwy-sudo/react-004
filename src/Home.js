@@ -1,11 +1,14 @@
-import { Link } from "react-router-dom";
+import { useLoaderData } from "react-router-dom";
 
 function Home() {
+  const { data } = useLoaderData();
+
   return (
-    <div>
-      <h1>This is the Home</h1>
-      <Link to="/about">About</Link>
-    </div>
+    <ul>
+      {data.map((post) => {
+        return <li key={post.id}>{post.title}</li>;
+      })}
+    </ul>
   );
 }
 export default Home;

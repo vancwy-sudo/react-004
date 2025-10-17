@@ -5,15 +5,29 @@ import Home from "./Home";
 import About from "./About";
 
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Root from "./Root";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home />,
-  },
-  {
-    path: "/about",
-    element: <About />,
+    element: <Root />,
+    children: [
+      {
+        path: "/",
+        element: <Home />,
+        loader: async () => {
+          const req = await fetch("https://jsonplaceholder.typicode.com/posts");
+          const data = await req.json();
+          return {
+            data: data,
+          };
+        },
+      },
+      {
+        path: "/about",
+        element: <About />,
+      },
+    ],
   },
 ]);
 
