@@ -1,14 +1,32 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function Header() {
   return (
     <div>
       <ul>
         <lid>
-          <Link to="/">Home</Link>
+          <NavLink
+            to="/"
+            style={(isActive) => {
+              return {
+                "font-weight": isActive ? "bold" : "normal",
+              };
+            }}
+          >
+            Home
+          </NavLink>
         </lid>
         <li>
-          <Link to="/about">About</Link>
+          <NavLink
+            to="/about"
+            style={({ isActive }) => {
+              return {
+                "font-weight": isActive ? "bold" : "normal",
+              };
+            }}
+          >
+            About
+          </NavLink>
         </li>
       </ul>
     </div>

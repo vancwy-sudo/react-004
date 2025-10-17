@@ -1,46 +1,31 @@
-import { useState } from "react";
+import { Form } from "react-router-dom";
 
 function About() {
-  const [connect, setConnect] = useState("");
-  const [newsletter, setNewsletter] = useState("");
-
   return (
-    <div>
+    <Form method="post" action="/thank-you">
       <h1>About Us</h1>
       <hr />
       <lable for="name">Name</lable>
-      <input type="text" id="name" placeholder="Your name" />
+      <input type="text" id="name" name="name" placeholder="Your name" />
       <hr />
       <label for="message">Message</label>
-      <textarea id="message"></textarea>
+      <textarea id="message" name="message"></textarea>
       <hr />
       <label fro="connect">How do you know us?</label>
 
-      <select
-        id="connect"
-        value={connect}
-        onChange={(e) => {
-          setConnect(e.target.value);
-        }}
-      >
+      <select id="connect" name="connect">
         <option value="">-Please select-</option>
         <option value="social media">social media</option>
         <option value="website">website</option>
         <option value="advertisement">advertisement"</option>
       </select>
-      <h3>{connect}</h3>
+
       <hr />
-      <input
-        type="checkbox"
-        id="newsletter"
-        onChange={(e) => {
-          setNewsletter(e.target.checked);
-        }}
-        checked={newsletter}
-      />
+      <input type="checkbox" id="newsletter" name="newsletter" />
       <label for="newsletter">Receive our Newsletter?</label>
-      <h3>{newsletter ? "true" : "false"}</h3>
-    </div>
+      <hr />
+      <input type="submit" value="Submit" />
+    </Form>
   );
 }
 export default About;

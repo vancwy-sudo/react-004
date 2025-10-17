@@ -4,9 +4,14 @@ import ReactDOM from "react-dom/client";
 import Home from "./Home";
 import About from "./About";
 
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  redirect,
+} from "react-router-dom";
 import Root from "./Root";
 import Single from "./Single";
+import ThankYou from "./ThankYou";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +49,20 @@ const router = createBrowserRouter([
       {
         path: "/about",
         element: <About />,
+      },
+      {
+        path: "/thank-you",
+        element: <ThankYou />,
+        action: async ({ request }) => {
+          const body = await request.formData();
+          const formData = Object.fromEntries(body);
+          console.log(formData);
+          return {
+            name: formData.name,
+            message: formData.message,
+            newsletter: formData.newsletter,
+          };
+        },
       },
     ],
   },
