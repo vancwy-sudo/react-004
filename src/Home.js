@@ -1,4 +1,4 @@
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData, Link } from "react-router-dom";
 
 function Home() {
   const { data } = useLoaderData();
@@ -6,7 +6,11 @@ function Home() {
   return (
     <ul>
       {data.map((post) => {
-        return <li key={post.id}>{post.title}</li>;
+        return (
+          <li key={post.id}>
+            <Link to={`/post/${post.title}`}>{post.title}</Link>
+          </li>
+        );
       })}
     </ul>
   );
